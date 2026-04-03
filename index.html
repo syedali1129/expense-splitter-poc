@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expense Splitter</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <p class="eyebrow">Proof of concept</p>
+      <h1>Expense Splitter</h1>
+      <p class="intro">
+        Track a small group's shared expenses, split them equally, and see who owes whom.
+      </p>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <h2>People</h2>
+        <p>Edit the group used by every expense.</p>
+      </div>
+      <form id="person-form" class="stack">
+        <label for="person-name">Add a person</label>
+        <div class="inline-form">
+          <input id="person-name" name="personName" type="text" placeholder="Jordan" autocomplete="off">
+          <button type="submit">Add person</button>
+        </div>
+      </form>
+      <p id="person-message" class="message" aria-live="polite"></p>
+      <ul id="people-list" class="chip-list"></ul>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <h2>Add expense</h2>
+        <p>Record a payment and who joined in.</p>
+      </div>
+      <form id="expense-form" class="stack">
+        <label for="expense-description">Description</label>
+        <input id="expense-description" name="description" type="text" placeholder="Dinner">
+
+        <label for="expense-amount">Amount</label>
+        <input id="expense-amount" name="amount" type="number" min="0.01" step="0.01" placeholder="42.50">
+
+        <label for="expense-payer">Paid by</label>
+        <select id="expense-payer" name="payer"></select>
+
+        <fieldset id="participants-fieldset" class="stack">
+          <legend>Participants</legend>
+          <div id="participant-options" class="checkbox-list"></div>
+        </fieldset>
+
+        <button type="submit">Add expense</button>
+      </form>
+      <p id="expense-message" class="message" aria-live="polite"></p>
+    </section>
+
+    <section class="grid">
+      <article class="panel">
+        <div class="section-heading">
+          <h2>Expenses</h2>
+          <p>Running list for this browser session.</p>
+        </div>
+        <ul id="expenses-list" class="card-list"></ul>
+      </article>
+
+      <article class="panel">
+        <div class="section-heading">
+          <h2>Balances</h2>
+          <p>Positive means they should receive money.</p>
+        </div>
+        <ul id="balances-list" class="card-list"></ul>
+      </article>
+
+      <article class="panel">
+        <div class="section-heading">
+          <h2>Settlement</h2>
+          <p>Suggested payback summary.</p>
+        </div>
+        <ul id="settlements-list" class="card-list"></ul>
+      </article>
+    </section>
+  </main>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
